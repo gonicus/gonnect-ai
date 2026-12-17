@@ -1,0 +1,35 @@
+id: de.gonicus.gonnect.plugin.Ai
+runtime: de.gonicus.gonnect
+runtime-version: 'stable'
+branch: "3"
+
+sdk: org.kde.Sdk//6.11
+
+build-extension: true
+separate-locales: false
+
+build-options:
+  strip: true
+  prefix: /app/plugins/Ai
+  prepend-path: /app/plugins/Ai/bin
+  prepend-ld-library-path: /app/plugins/Ai/lib
+  prepend-pkg-config-path: /app/plugins/Ai/lib/pkgconfig
+  env:
+    CMAKE_PREFIX_PATH: /app/plugins/Ai
+
+modules:
+  - onnx-runtime.yml
+
+  - name: gonnect-ai
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_MODULE_PATH=/app/lib/${FLATPAK_ARCH}-linux-gnu/cmake/Qt6
+      - -DCMAKE_LIBRARY_PATH=/usr/lib
+      - -DCMAKE_INSTALL_RPATH=/usr/lib
+      - -DCMAKE_OPTIMIZE_DEPENDENCIES=ON
+    sources:
+      - type: dir
+        path: ../..
+    post-install:
+      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm0644 packaging/flatpak/plugin.info ${FLATPAK_DEST}/plugin.info

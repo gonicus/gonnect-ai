@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>de.gonicus.gonnect.plugin.Ai</id>
+  <extends>de.gonicus.gonnect</extends>
+  <name>GOnnect AI Plugin</name>
+  <summary>AI functionality</summary>
+  <summary xml:lang="de">KI Funktionalität</summary>
+  <project_license>MIT</project_license>
+  <metadata_license>MIT</metadata_license>
+
+  <categories>
+    <category>Network</category>
+  </categories>
+
+  <keywords>
+      <keyword>AI</keyword>
+      <keyword>Segmentation</keyword>
+      <keyword>Transcription</keyword>
+      <keyword>Semantic search</keyword>
+  </keywords>
+
+  <url type="homepage">https://github.com/gonicus/gonnect</url>
+  <url type="bugtracker">https://github.com/gonicus/gonnect/issues</url>
+  <url type="help">https://docs.gonicus.de/gonnect</url>
+  <url type="contact">https://gonnect-project.org</url>
+  <url type="translate">https://hosted.weblate.org/engage/gonnect/</url>
+  <url type="contribute">https://github.com/gonicus/gonnect#contributing-ov-file</url>
+  <url type="vcs-browser">https://github.com/gonicus/gonnect</url>
+
+  <developer id="de.gonicus">
+    <name>GONICUS GmbH</name>
+  </developer>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2026-12-17">
+    <description>
+      <p>Initial release</p>
+    </description>
+    </release>
+  </releases>
+
+</component>

@@ -1,0 +1,3 @@
+[submodule "external/gonnect"]
+	path = external/gonnect
+	url = git@github.com:gonicus/gonnect.git
