@@ -31,5 +31,5 @@ modules:
       - type: dir
         path: ../..
     post-install:
-      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
-      - install -Dm0644 packaging/flatpak/plugin.info ${FLATPAK_DEST}/plugin.info
+      - install -Dm0644 resources/flatpak/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm0644 resources/flatpak/plugin.info ${FLATPAK_DEST}/plugin.info
