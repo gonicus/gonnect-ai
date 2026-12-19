@@ -14,9 +14,12 @@ endif()
 find_package(Qt6 REQUIRED COMPONENTS Core)
 qt_standard_project_setup(REQUIRES 6.11)
 
-find_path(SHERPA_ONNX_INCLUDE_DIR sherpa-onnx/c-api/cxx-api.h REQUIRED)
-find_library(SHERPA_ONNX_CXX_API_LIB sherpa-onnx-cxx-api REQUIRED)
-find_library(SHERPA_ONNX_C_API_LIB sherpa-onnx-c-api REQUIRED)
+set(SHERPA_ONNX_ROOT "${PROJECT_SOURCE_DIR}/external/sherpa-onnx" CACHE PATH
+    "sherpa-onnx install prefix (scripts/build_sherpa.sh)")
+find_path(SHERPA_ONNX_INCLUDE_DIR sherpa-onnx/c-api/cxx-api.h
+    HINTS "${SHERPA_ONNX_ROOT}/include")
+find_library(SHERPA_ONNX_CXX_LIBRARY sherpa-onnx-cxx-api HINTS "${SHERPA_ONNX_ROOT}/lib")
+find_library(SHERPA_ONNX_C_LIBRARY sherpa-onnx-c-api HINTS "${SHERPA_ONNX_ROOT}/lib")
 
 if(LINUX)
     add_compile_options(-Wall -Wextra -Wpedantic -Werror)
@@ -47,7 +50,7 @@ target_compile_definitions(gonnect-ai PRIVATE
     QT_NO_KEYWORDS
     GONNECT_AI_VERSION="${PROJECT_VERSION}")
 
-target_link_libraries(gonnect-ai PRIVATE Qt6::Core ${SHERPA_ONNX_CXX_API_LIB} ${SHERPA_ONNX_C_API_LIB} ${CMAKE_DL_LIBS})
+target_link_libraries(gonnect-ai PRIVATE Qt6::Core ${SHERPA_ONNX_CXX_LIBRARY} ${SHERPA_ONNX_C_LIBRARY} ${CMAKE_DL_LIBS})
 
 include(GNUInstallDirs)
 install(TARGETS gonnect-ai LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
