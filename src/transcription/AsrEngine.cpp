@@ -11,7 +11,7 @@ std::string trimmed(const std::string &s)
 {
     const auto begin = s.find_first_not_of(" \t\r\n");
     if (begin == std::string::npos) {
-        return { };
+        return {};
     }
     const auto end = s.find_last_not_of(" \t\r\n");
     return s.substr(begin, end - begin + 1);
@@ -80,7 +80,7 @@ private:
             }
             m_utteranceStart = m_samples;
             m_lastPartial.clear();
-            emitPartial(m_callbacks, { });
+            emitPartial(m_callbacks, {});
         } else if (text != m_lastPartial) {
             m_lastPartial = text;
             emitPartial(m_callbacks, text);
@@ -153,7 +153,7 @@ public:
         m_base = m_fed;
         m_isSpeaking = false;
         m_utterance.clear();
-        emitPartial(m_callbacks, { });
+        emitPartial(m_callbacks, {});
     }
 
 private:
@@ -174,7 +174,7 @@ private:
             // Everything up to here belongs to the finished segment
             m_utterance.clear();
             m_isSpeaking = false;
-            emitPartial(m_callbacks, { });
+            emitPartial(m_callbacks, {});
         }
 
         const bool isDetected = m_vad.IsDetected();
@@ -185,7 +185,7 @@ private:
         } else if (!isDetected && m_isSpeaking) {
             // Too short to count as speech, the VAD dropped it
             m_isSpeaking = false;
-            emitPartial(m_callbacks, { });
+            emitPartial(m_callbacks, {});
         }
     }
 
@@ -231,7 +231,7 @@ std::unique_ptr<AsrEngine> createOnline(const ModelSpec &spec, AsrEngine::Callba
         model.nemo_ctc.model = spec.model;
     } else {
         *error = "streaming is not supported for " + spec.family;
-        return { };
+        return {};
     }
 
     config.decoding_method = "greedy_search";
@@ -243,7 +243,7 @@ std::unique_ptr<AsrEngine> createOnline(const ModelSpec &spec, AsrEngine::Callba
     OnlineRecognizer recognizer = OnlineRecognizer::Create(config);
     if (!recognizer.Get()) {
         *error = "sherpa-onnx failed to create the streaming recognizer (details on stderr)";
-        return { };
+        return {};
     }
 
     return std::make_unique<OnlineEngine>(std::move(recognizer), std::move(callbacks));
@@ -254,7 +254,7 @@ std::unique_ptr<AsrEngine> createOffline(const ModelSpec &spec, AsrEngine::Callb
 {
     if (spec.vadModel.empty()) {
         *error = "offline models need a VAD model (silero_vad.onnx)";
-        return { };
+        return {};
     }
 
     OfflineRecognizerConfig config;
@@ -284,7 +284,7 @@ std::unique_ptr<AsrEngine> createOffline(const ModelSpec &spec, AsrEngine::Callb
         model.nemo_ctc.model = spec.model;
     } else {
         *error = "offline decoding is not supported for " + spec.family;
-        return { };
+        return {};
     }
 
     config.decoding_method = "greedy_search";
@@ -292,7 +292,7 @@ std::unique_ptr<AsrEngine> createOffline(const ModelSpec &spec, AsrEngine::Callb
     OfflineRecognizer recognizer = OfflineRecognizer::Create(config);
     if (!recognizer.Get()) {
         *error = "sherpa-onnx failed to create the offline recognizer (details on stderr)";
-        return { };
+        return {};
     }
 
     VadModelConfig vadConfig;
@@ -308,7 +308,7 @@ std::unique_ptr<AsrEngine> createOffline(const ModelSpec &spec, AsrEngine::Callb
     VoiceActivityDetector vad = VoiceActivityDetector::Create(vadConfig, spec.vadMaxSpeech + 30.0f);
     if (!vad.Get()) {
         *error = "sherpa-onnx failed to create the VAD from " + spec.vadModel;
-        return { };
+        return {};
     }
 
     return std::make_unique<VadOfflineEngine>(std::move(recognizer), std::move(vad), spec,

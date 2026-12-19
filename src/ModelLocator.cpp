@@ -35,7 +35,7 @@ QString locateModel(const QString &relativePath)
         }
     }
 
-    return { };
+    return {};
 }
 
 QString modelSearchPath()

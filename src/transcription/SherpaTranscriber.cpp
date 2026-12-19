@@ -9,8 +9,8 @@ const char *const VadModelName = "silero_vad.onnx";
 } // namespace
 
 std::unique_ptr<ITranscriber>
-SherpaTranscriber::create(ITranscriber::FinalResultCallback onFinalResult,
-                                  QString *description, QString *error)
+SherpaTranscriber::create(ITranscriber::FinalResultCallback onFinalResult, QString *description,
+                          QString *error)
 {
     static_assert(AsrEngine::SampleRate == ITranscriber::SampleRate);
 

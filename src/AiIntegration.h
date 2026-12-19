@@ -13,7 +13,7 @@ class AiIntegration : public QObject, public IAiPlugin, public ITranscriberFacto
 public:
     QString version() const override;
 
-    std::unique_ptr<ITranscriber>
-    createTranscriber(ITranscriber::FinalResultCallback onFinalResult,
-                              QString *description, QString *error) const override;
+    std::unique_ptr<ITranscriber> createTranscriber(ITranscriber::FinalResultCallback onFinalResult,
+                                                    QString *description,
+                                                    QString *error) const override;
 };

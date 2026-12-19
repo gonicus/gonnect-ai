@@ -8,7 +8,7 @@ QString AiIntegration::version() const
 
 std::unique_ptr<ITranscriber>
 AiIntegration::createTranscriber(ITranscriber::FinalResultCallback onFinalResult,
-                                           QString *description, QString *error) const
+                                 QString *description, QString *error) const
 {
     return SherpaTranscriber::create(std::move(onFinalResult), description, error);
 }

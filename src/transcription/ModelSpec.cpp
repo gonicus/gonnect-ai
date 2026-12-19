@@ -30,7 +30,7 @@ std::string pick(const std::vector<std::string> &files, const std::string &dir, 
         }
     }
     if (hits.empty()) {
-        return { };
+        return {};
     }
 
     std::sort(hits.begin(), hits.end(), [](const std::string &a, const std::string &b) {
