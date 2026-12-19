@@ -94,10 +94,6 @@ modules:
       - -DSHERPA_ONNX_ENABLE_PYTHON=OFF
       - -DSHERPA_ONNX_ENABLE_TESTS=OFF
       - -DSHERPA_ONNX_ENABLE_CHECK=OFF
-    post-install:
-      # Save C++ wrapper /json as source for GOnnect AI plugin
-      - install -Dm644 ${FLATPAK_BUILDER_BUILDDIR}/sherpa-onnx/c-api/cxx-api.cc -t /app/plugins/Ai/src/
-      - install -Dm644 ${FLATPAK_BUILDER_BUILDDIR}/json.hpp -t /app/plugins/Ai/src/nlohmann/
     cleanup:
       - /include
       - /src
