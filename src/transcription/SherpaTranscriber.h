@@ -10,6 +10,7 @@ class SherpaTranscriber : public ITranscriber
 {
 public:
     static std::unique_ptr<ITranscriber> create(ITranscriber::FinalResultCallback onFinalResult,
+                                                ITranscriber::PartialResultCallback onPartialResult,
                                                 QString *description, QString *error);
 
     explicit SherpaTranscriber(std::unique_ptr<AsrEngine> engine);

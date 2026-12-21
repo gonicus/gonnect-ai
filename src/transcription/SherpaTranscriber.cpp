@@ -9,7 +9,8 @@ const char *const VadModelName = "silero_vad.onnx";
 } // namespace
 
 std::unique_ptr<ITranscriber>
-SherpaTranscriber::create(ITranscriber::FinalResultCallback onFinalResult, QString *description,
+SherpaTranscriber::create(ITranscriber::FinalResultCallback onFinalResult,
+                          ITranscriber::PartialResultCallback onPartialResult, QString *description,
                           QString *error)
 {
     static_assert(AsrEngine::SampleRate == ITranscriber::SampleRate);
@@ -31,12 +32,15 @@ SherpaTranscriber::create(ITranscriber::FinalResultCallback onFinalResult, QStri
 
     spec->vadModel = vadModel.toStdString();
     spec->threads = 2;
-    spec->partials = false;
+    spec->partials = true;
     *description = QString::fromStdString(spec->describe());
 
     AsrEngine::Callbacks callbacks;
     callbacks.final = [onFinalResult](const std::string &text, double start, double end) {
         onFinalResult(QString::fromStdString(text), start, end);
+    };
+    callbacks.partial = [onPartialResult](const std::string &text) {
+        onPartialResult(QString::fromStdString(text));
     };
 
     auto engine = AsrEngine::create(*spec, std::move(callbacks), &errorText);
