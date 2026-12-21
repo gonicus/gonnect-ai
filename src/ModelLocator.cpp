@@ -15,7 +15,9 @@ QStringList searchDirs()
         dirs.append(fromEnvironment);
     }
 
-    const QString modelLocation = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    const QString appData = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    const QString modelLocation = QString("%1/ai/models").arg(appData);
+
     if (!modelLocation.isEmpty()) {
         dirs.append(modelLocation);
     }
