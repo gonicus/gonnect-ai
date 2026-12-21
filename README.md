@@ -8,7 +8,7 @@ AI integration for the GOnnect unified communication client.
 
 ### Prerequisites
 
-- [Sherpa](https://github.com/k2-fsa/sherpa) (latest stable)
+- [Sherpa](https://github.com/k2-fsa/sherpa-onnx) (latest stable)
 
 ### Development build
 
