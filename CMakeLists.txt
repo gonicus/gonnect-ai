@@ -52,5 +52,9 @@ target_compile_definitions(gonnect-ai PRIVATE
 
 target_link_libraries(gonnect-ai PRIVATE Qt6::Core ${SHERPA_ONNX_CXX_LIBRARY} ${SHERPA_ONNX_C_LIBRARY} ${CMAKE_DL_LIBS})
 
+set_target_properties(gonnect-ai PROPERTIES
+    PREFIX "lib"
+    INSTALL_RPATH "$ORIGIN")
+
 include(GNUInstallDirs)
 install(TARGETS gonnect-ai LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
