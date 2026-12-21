@@ -98,7 +98,6 @@ modules:
       - /include
       - /src
       - /sherpa-onnx.pc
-      - /lib/libsherpa-onnx-cxx-api.so
     sources:
       - type: git
         url: https://github.com/k2-fsa/sherpa-onnx.git
