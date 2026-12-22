@@ -40,6 +40,11 @@ QString locateModel(const QString &relativePath)
     return {};
 }
 
+QString modelPath()
+{
+    return searchDirs().constFirst();
+}
+
 QString modelSearchPath()
 {
     return searchDirs().join(QLatin1Char(':'));

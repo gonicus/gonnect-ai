@@ -31,6 +31,8 @@ qt_add_plugin(gonnect-ai SHARED
     src/AiIntegration.cpp
     src/ModelLocator.h
     src/ModelLocator.cpp
+    src/ModelCatalog.h
+    src/ModelCatalog.cpp
     src/transcription/AsrEngine.h
     src/transcription/AsrEngine.cpp
     src/transcription/ModelSpec.h

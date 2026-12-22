@@ -7,4 +7,5 @@
 //   * XDG Application Data Dir
 QString locateModel(const QString &relativePath);
 
+QString modelPath();
 QString modelSearchPath();

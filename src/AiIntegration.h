@@ -12,6 +12,8 @@ class AiIntegration : public QObject, public IAiPlugin, public ITranscriberFacto
 
 public:
     QString version() const override;
+    QString modelPath() const override;
+    QHash<QString, QList<ModelEntry>> requiredModels() const override;
 
     std::unique_ptr<ITranscriber>
     createTranscriber(ITranscriber::FinalResultCallback onFinalResult,

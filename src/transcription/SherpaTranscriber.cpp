@@ -1,10 +1,11 @@
 #include "ModelLocator.h"
+#include "ModelCatalog.h"
 #include "SherpaTranscriber.h"
 
 namespace {
 
-const char *const ModelName = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8";
-const char *const VadModelName = "silero_vad.onnx";
+const char *const ModelName = ModelCatalog::ParakeetTdtV3Int8;
+const char *const VadModelName = ModelCatalog::SileroVad;
 
 } // namespace
 
